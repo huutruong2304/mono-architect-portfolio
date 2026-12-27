@@ -8,7 +8,7 @@ export type SectionTitleProps = {
 const SectionTitle = ({ title, subtitle, rightElement, border = true }: SectionTitleProps) => {
   return (
     <div
-      className={`flex items-center justify-between ${border ? 'border-b border-line/80 pb-6 mb-8' : ''}`}
+      className={`flex flex-col items-start md:flex-row md:items-center md:justify-between ${border ? 'border-b border-line/80 pb-6 mb-8' : ''}`}
     >
       <div>
         {subtitle && (
@@ -27,7 +27,7 @@ const SectionTitle = ({ title, subtitle, rightElement, border = true }: SectionT
 
 export const SectionDescription = ({ content }: { content: string }) => {
   return (
-    <p className="text-xs sm:text-sm text-muted max-w-md mt-3 md:mt-0 leading-relaxed font-normal text-right">
+    <p className="text-xs sm:text-sm text-muted max-w-md mt-3 md:mt-0 leading-relaxed font-normal md:text-right">
       {content}
     </p>
   );

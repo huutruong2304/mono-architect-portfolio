@@ -18,7 +18,7 @@ const Services = ({ services }: Props) => {
   return (
     <section
       id="services"
-      className="px-6 sm:px-10 lg:px-14 py-12 lg:py-16 border-b border-line/80 scroll-mt-20"
+      className="page-gutter py-12 lg:py-16 border-b border-line/80 scroll-mt-20"
     >
       <SectionTitle
         title="Services Offered"

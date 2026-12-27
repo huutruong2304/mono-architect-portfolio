@@ -9,12 +9,15 @@ export type Profile = {
   email: string;
   phone: string;
   avatar: string;
-  education: string;
+  /** Photographer credit shown in the footer. Remove it when using your own photo. */
+  avatarCredit?: { name: string; url: string };
+  /** Path in /public or full URL. The Download CV button is hidden while empty. */
+  cvUrl: string;
 };
 export type SkillGroup = {
   type: string;
   category: string;
-  items: { name: string; level: number }[];
+  items: string[];
 };
 export type Service = {
   type: string;
@@ -29,12 +32,16 @@ export type Project = {
   thumbnail: string;
   description: string;
   techStack: string[];
+  problem?: string;
+  solution?: string;
+  result?: string;
   role: string;
   demoUrl: string;
   githubUrl: string;
   featured: boolean;
 };
 export type WorkExperience = {
+  source: string;
   company: string;
   position: string;
   startDate?: string;
@@ -44,26 +51,18 @@ export type WorkExperience = {
 export type Review = {
   name: string;
   role: string;
+  /** Initials are shown when empty */
+  avatar?: string;
   quote: string;
   rating: number;
 };
 export type Highlight = {
   yearsOfExperience: number;
-  awards: string;
 };
 export type ImpactMetric = {
   value: string;
   suffix?: string;
   label: string;
-};
-export type Quote = {
-  content: string;
-  author: string;
-  source?: string;
-};
-export type FreelanceImpact = {
-  metrics: ImpactMetric[];
-  quote: Quote;
 };
 export type SocialLinks = Record<'github' | 'linkedin' | 'youtube' | 'email', string>;
 
@@ -71,12 +70,10 @@ export type Portfolio = {
   profile: Profile;
   highlight: Highlight;
   socialLinks: SocialLinks;
-  companySkills: SkillGroup[];
-  freelanceSkills: SkillGroup[];
+  skills: SkillGroup[];
   services: Service[];
-  companyExperiences: WorkExperience[];
-  freelanceExperiences: WorkExperience[];
-  freelanceImpact: FreelanceImpact;
+  experiences: WorkExperience[];
+  impactMetrics: ImpactMetric[];
   projects: Project[];
   reviews: Review[];
 };

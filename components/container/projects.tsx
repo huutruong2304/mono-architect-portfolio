@@ -3,11 +3,19 @@
 import Image from 'next/image';
 import { ArrowRight, CodeXml, ExternalLink, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import type { Project } from '@/types/portfolio';
+import Carousel from '../shared/carousel';
 import SectionTitle from '../shared/section-title';
 import Link from 'next/link';
 
 type Props = { projects: Project[]; githubUrl: string; contactEmail: string };
+
+const CASE_STUDY_FIELDS = [
+  { key: 'problem', label: 'Problem' },
+  { key: 'solution', label: 'Solution' },
+  { key: 'result', label: 'Result' },
+] as const;
 
 const Projects = ({ projects, githubUrl, contactEmail }: Props) => {
   const [activeProject, setActiveProject] = useState<Project | null>(null);
@@ -24,7 +32,7 @@ const Projects = ({ projects, githubUrl, contactEmail }: Props) => {
     <>
       <section
         id="projects"
-        className="px-6 sm:px-10 lg:px-14 py-12 lg:py-16 border-b border-line/80 scroll-mt-20"
+        className="page-gutter py-12 lg:py-16 border-b border-line/80 scroll-mt-20"
       >
         <SectionTitle
           title="Projects"
@@ -42,11 +50,11 @@ const Projects = ({ projects, githubUrl, contactEmail }: Props) => {
           }
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+        <Carousel label="Projects">
           {projects.map((project, index) => (
             <article
               key={project.name}
-              className="bg-white/70 border border-line/80 group cursor-pointer hover:-translate-y-1 hover:shadow-lg transition-all"
+              className="h-full bg-white/70 border border-line/80 group cursor-pointer hover:-translate-y-1 hover:shadow-lg transition-all"
               onClick={() => setActiveProject(project)}
             >
               <div className="relative aspect-3/2 overflow-hidden bg-neutral-200">
@@ -83,78 +91,90 @@ const Projects = ({ projects, githubUrl, contactEmail }: Props) => {
               </div>
             </article>
           ))}
-        </div>
+        </Carousel>
       </section>
 
-      {activeProject && (
-        <div
-          className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4"
-          onClick={() => setActiveProject(null)}
-        >
+      {/* Portal: a `fixed` element inside ScrollReveal's transform would not cover the viewport */}
+      {activeProject &&
+        createPortal(
           <div
-            className="bg-white max-w-lg w-full p-8 border border-line shadow-2xl relative"
-            onClick={(event) => event.stopPropagation()}
+            className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+            onClick={() => setActiveProject(null)}
           >
-            <button
-              onClick={() => setActiveProject(null)}
-              className="absolute top-4 right-4 text-muted hover:text-ink p-1"
-              aria-label="Close project details"
+            <div
+              className="bg-white max-w-lg w-full max-h-full overflow-y-auto p-8 border border-line shadow-2xl relative"
+              onClick={(event) => event.stopPropagation()}
             >
-              <X className="w-5 h-5" />
-            </button>
-            <div className="text-[10px] font-jakarta font-bold uppercase tracking-widest text-primary mb-1">
-              {activeProject.domain} Case Study
-            </div>
-            <h3 className="text-xl font-jakarta font-bold uppercase text-ink mb-4">
-              {activeProject.name}
-            </h3>
-            <p className="text-sm text-muted leading-relaxed mb-5">
-              {activeProject.description}
-            </p>
-            <div className="mb-5">
-              <span className="font-bold text-muted uppercase text-[10px] tracking-wider block mb-2">
-                Role
-              </span>
-              <p className="text-xs text-ink">{activeProject.role}</p>
-            </div>
-            <div className="flex flex-wrap gap-2 mb-6">
-              {activeProject.techStack.map((tech) => (
-                <span key={tech} className="font-fira text-[10px] bg-neutral-100 px-2 py-1">
-                  {tech}
-                </span>
-              ))}
-            </div>
-            <div className="flex flex-wrap justify-end gap-3 pt-4 border-t border-line/60">
-              {activeProject.githubUrl && (
-                <a
-                  href={activeProject.githubUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 border text-xs font-bold uppercase"
-                >
-                  <CodeXml className="w-3.5 h-3.5" /> Code
-                </a>
-              )}
-              {activeProject.demoUrl && (
-                <a
-                  href={activeProject.demoUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 border text-xs font-bold uppercase"
-                >
-                  <ExternalLink className="w-3.5 h-3.5" /> Demo
-                </a>
-              )}
-              <a
-                href={`mailto:${contactEmail}`}
-                className="px-5 py-2 bg-primary text-white text-xs font-jakarta font-bold uppercase tracking-widest"
+              <button
+                onClick={() => setActiveProject(null)}
+                className="absolute top-4 right-4 text-muted hover:text-ink p-1"
+                aria-label="Close project details"
               >
-                Discuss Project
-              </a>
+                <X className="w-5 h-5" />
+              </button>
+              <div className="text-[10px] font-jakarta font-bold uppercase tracking-widest text-primary mb-1">
+                {activeProject.domain} Case Study
+              </div>
+              <h3 className="text-xl font-jakarta font-bold uppercase text-ink mb-4">
+                {activeProject.name}
+              </h3>
+              <p className="text-sm text-muted leading-relaxed mb-5">{activeProject.description}</p>
+              <div className="mb-5">
+                <span className="font-bold text-muted uppercase text-[10px] tracking-wider block mb-2">
+                  Role
+                </span>
+                <p className="text-xs text-ink">{activeProject.role}</p>
+              </div>
+              {CASE_STUDY_FIELDS.map(
+                ({ key, label }) =>
+                  !!activeProject[key] && (
+                    <div key={key} className="mb-5">
+                      <span className="font-bold text-muted uppercase text-[10px] tracking-wider block mb-2">
+                        {label}
+                      </span>
+                      <p className="text-xs text-ink leading-relaxed">{activeProject[key]}</p>
+                    </div>
+                  ),
+              )}
+              <div className="flex flex-wrap gap-2 mb-6">
+                {activeProject.techStack.map((tech) => (
+                  <span key={tech} className="font-fira text-[10px] bg-neutral-100 px-2 py-1">
+                    {tech}
+                  </span>
+                ))}
+              </div>
+              <div className="flex flex-wrap justify-end gap-3 pt-4 border-t border-line/60">
+                {activeProject.githubUrl && (
+                  <a
+                    href={activeProject.githubUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 border text-xs font-bold uppercase"
+                  >
+                    <CodeXml className="w-3.5 h-3.5" /> Code
+                  </a>
+                )}
+                {activeProject.demoUrl && (
+                  <a
+                    href={activeProject.demoUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 border text-xs font-bold uppercase"
+                  >
+                    <ExternalLink className="w-3.5 h-3.5" /> Demo
+                  </a>
+                )}
+                <a
+                  href={`mailto:${contactEmail}`}
+                  className="px-5 py-2 bg-primary text-white text-xs font-jakarta font-bold uppercase tracking-widest"
+                >
+                  Discuss Project
+                </a>
+              </div>
             </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body,
+        )}
     </>
   );
 };

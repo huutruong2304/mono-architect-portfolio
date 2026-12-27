@@ -14,6 +14,8 @@ import ContactForm from '../container/contact-form';
 import SectionTitle from '../shared/section-title';
 
 type Props = {
+  fullname: string;
+  photoCredit?: { name: string; url: string };
   email: string;
   phone?: string;
   github?: string;
@@ -21,7 +23,7 @@ type Props = {
   youtube?: string;
 };
 
-const Footer = ({ email, github, linkedin, youtube, phone }: Props) => {
+const Footer = ({ fullname, photoCredit, email, github, linkedin, youtube, phone }: Props) => {
   const contactItems: {
     label: string;
     value?: string;
@@ -61,7 +63,7 @@ const Footer = ({ email, github, linkedin, youtube, phone }: Props) => {
   };
 
   return (
-    <footer id="contact" className="px-6 sm:px-10 lg:px-14 py-12 lg:py-16 bg-white/40 scroll-mt-20">
+    <footer id="contact" className="page-gutter py-12 lg:py-16 bg-white/40 scroll-mt-20">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
         {/* Left Column: Direct Links & Copy Helpers */}
         <div className="lg:col-span-5 space-y-6">
@@ -123,8 +125,22 @@ const Footer = ({ email, github, linkedin, youtube, phone }: Props) => {
         </div>
       </div>
 
-      <div className="mt-12 pt-6 border-t border-line/60   text-sm font-fira text-muted">
-        <div>© 2026 Truong Nguyen. All rights reserved.</div>
+      <div className="mt-12 pt-6 border-t border-line/60 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-sm font-fira text-muted">
+        <div>© 2026 {fullname}. All rights reserved.</div>
+        {photoCredit && (
+          <div className="text-[11px]">
+            Portrait by{' '}
+            <a
+              href={photoCredit.url}
+              target="_blank"
+              rel="noreferrer"
+              className="underline hover:text-primary transition-colors"
+            >
+              {photoCredit.name}
+            </a>{' '}
+            on Unsplash
+          </div>
+        )}
       </div>
     </footer>
   );

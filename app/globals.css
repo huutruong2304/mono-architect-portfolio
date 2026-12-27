@@ -25,6 +25,20 @@
   --font-playfair: var(--font-playfair-display);
 }
 
+/* Full-width sections whose content stays within a centered 77.5rem (1240px) column */
+@utility page-gutter {
+  --gutter: 1.5rem;
+  padding-inline: max(var(--gutter), calc((100% - 77.5rem) / 2 + var(--gutter)));
+
+  @variant sm {
+    --gutter: 2.5rem;
+  }
+
+  @variant lg {
+    --gutter: 3.5rem;
+  }
+}
+
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;

@@ -24,7 +24,7 @@ function ContactForm() {
     setErrors((current) => ({ ...current, [field]: undefined }));
   };
 
-  const handleSubmitInquiry = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmitInquiry = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     const result = contactFormSchema.safeParse({
@@ -50,12 +50,27 @@ function ContactForm() {
 
     setErrors({});
     setFormSubmitting(true);
-    setTimeout(() => {
-      setFormSubmitting(false);
-      toast.success(`Thank you, ${result.data.name}! Your project inquiry was submitted.`);
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(result.data),
+      });
+      if (!response.ok) throw new Error(`Contact request failed: ${response.status}`);
+
+      toast.success(`Thank you, ${result.data.name}! Your message was sent.`);
       setFormData(initialFormData);
-    }, 850);
+    } catch {
+      // Keep what the visitor typed so they can retry or copy it
+      toast.error('Your message could not be sent. Please email me directly instead.', {
+        duration: 6000,
+      });
+    } finally {
+      setFormSubmitting(false);
+    }
   };
+
   return (
     <div className="w-full bg-white p-6 sm:p-8 border border-line/90 shadow-sm relative">
       <h4 className="font-jakarta font-bold text-sm uppercase tracking-wider text-ink mb-4 flex items-center space-x-2">
@@ -119,10 +134,10 @@ function ContactForm() {
               Full-Stack Web Application (Next.js / TypeScript / APIs)
             </option>
             <option value="Microservices & Cloud Backend">
-              Microservices & Distributed Backend (Go / Python / Kafka)
+              Backend & Microservices (Node.js / NestJS)
             </option>
             <option value="Cloud Infrastructure & DevOps">
-              Cloud & DevOps (AWS / Docker / Kubernetes CI/CD)
+              Cloud & DevOps (AWS / Docker / CI/CD)
             </option>
             <option value="Architecture Consulting">
               System Architecture & Code Review Consultation
@@ -160,7 +175,7 @@ function ContactForm() {
             disabled={formSubmitting}
             className="w-full sm:w-auto px-6 py-3 bg-primary hover:bg-primary-hover text-white font-jakarta font-bold text-xs uppercase tracking-widest transition-all duration-200 flex items-center justify-center space-x-2 shadow-sm disabled:opacity-75"
           >
-            <span>{formSubmitting ? 'Transmitting...' : 'Send Message'}</span>
+            <span>{formSubmitting ? 'Sending...' : 'Send Message'}</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>

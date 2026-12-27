@@ -6,60 +6,48 @@ import AboutMe from '@/components/container/about-me';
 import portfolio from '@/data/portfolio-default.json';
 import Services from '@/components/container/services';
 import Experience from '@/components/container/experience';
-import FreelanceExperience from '@/components/container/freelance-experience';
 import Projects from '@/components/container/projects';
 import Reviews from '@/components/container/reviews';
 import ScrollReveal from '@/components/shared/scroll-reveal';
 
+const FULL_NAME = `${portfolio.profile.firstName} ${portfolio.profile.lastName}`;
+
 const NAVIGATION_LINKS = [
   { href: '#home', label: 'Home' },
-  { href: '#about', label: 'About' },
   { href: '#services', label: 'Services' },
-  { href: '#company-experience', label: 'Experience' },
-  { href: '#freelance-experience', label: 'Freelance' },
   { href: '#projects', label: 'Projects' },
-  { href: '#reviews', label: 'Reviews' },
+  { href: '#experience', label: 'Experience' },
+  ...(portfolio.reviews.length > 0 ? [{ href: '#reviews', label: 'Reviews' }] : []),
   { href: '#contact', label: 'Get in Touch', highlighted: true },
 ];
 
 export default function App() {
   return (
     <>
-      <div className="min-h-screen bg-canvas text-ink antialiased font-sans selection:bg-primary selection:text-white">
-        <main className="max-w-310 mx-auto bg-surface shadow-2xl md:border md:border-line/80 overflow-hidden relative">
+      <div className="min-h-screen bg-surface text-ink antialiased font-sans selection:bg-primary selection:text-white">
+        <main className="overflow-x-clip relative">
           <Header
-            fullname="Truong Nguyen"
-            title="Full Stack Engineer"
-            sign="CWT"
+            fullname={FULL_NAME}
+            title={portfolio.profile.title}
+            sign={`${portfolio.profile.firstName[0]}${portfolio.profile.lastName[0]}`}
             navigationLinks={NAVIGATION_LINKS}
           />
           <ScrollReveal>
             <AboutMe
               firstName={portfolio.profile.firstName}
               lastName={portfolio.profile.lastName}
-              roles={[portfolio.profile.title, 'Cloud & Distributed Systems Architect']}
+              roles={[portfolio.profile.title]}
               introduction={portfolio.profile.introduction}
-              awards={portfolio.highlight.awards.split(', ')}
+              location={portfolio.profile.location}
+              cvUrl={portfolio.profile.cvUrl}
               avatar={{
                 src: portfolio.profile.avatar,
-                alt: `${portfolio.profile.firstName} ${portfolio.profile.lastName} - ${portfolio.profile.title}`,
+                alt: `${FULL_NAME} - ${portfolio.profile.title}`,
               }}
             />
           </ScrollReveal>
           <ScrollReveal>
             <Services services={portfolio.services} />
-          </ScrollReveal>
-          <ScrollReveal direction="left">
-            <Experience
-              skills={portfolio.companySkills}
-              experiences={portfolio.companyExperiences}
-            />
-          </ScrollReveal>
-          <ScrollReveal direction="right">
-            <FreelanceExperience
-              skills={portfolio.freelanceSkills}
-              impact={portfolio.freelanceImpact}
-            />
           </ScrollReveal>
           <ScrollReveal>
             <Projects
@@ -68,12 +56,23 @@ export default function App() {
               contactEmail={portfolio.profile.email}
             />
           </ScrollReveal>
-          <ScrollReveal>
-            <Reviews reviews={portfolio.reviews} />
+          <ScrollReveal direction="left">
+            <Experience
+              skills={portfolio.skills}
+              experiences={portfolio.experiences}
+              metrics={portfolio.impactMetrics}
+            />
           </ScrollReveal>
+          {portfolio.reviews.length > 0 && (
+            <ScrollReveal>
+              <Reviews reviews={portfolio.reviews} />
+            </ScrollReveal>
+          )}
 
           <ScrollReveal>
             <Footer
+              fullname={FULL_NAME}
+              photoCredit={portfolio.profile.avatarCredit}
               email={portfolio.profile.email}
               phone={portfolio.profile.phone}
               github={portfolio.socialLinks.github}

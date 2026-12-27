@@ -1,7 +1,7 @@
 {
     "profile": {
-        "firstName": "Truong",
-        "lastName": "Nguyen",
+        "firstName": "Ethan",
+        "lastName": "Walker",
         "title": "Full Stack Developer",
         "introduction": "Full Stack Developer with 5+ years of experience building modern web applications using React, Next.js, TypeScript, and scalable backend architectures.",
         "bio": "I'm a Full Stack Developer with 5+ years of experience building web and mobile applications. My primary expertise is in ReactJS, Next.js, TypeScript, Node.js, and NestJS. I focus on writing maintainable code, creating intuitive user experiences, and delivering scalable products that solve real business problems.",
@@ -9,12 +9,15 @@
         "location": "Ho Chi Minh City, Vietnam",
         "email": "example@gmail.com",
         "phone": "+84 05123456",
-        "avatar": "https://codingwithtruong.com/_next/image?url=%2Fimages%2Favatar%2Favatar.webp&w=1920&q=75",
-        "education": "University of Information Technology - VNU-HCM"
+        "avatar": "/avatar.webp",
+        "avatarCredit": {
+            "name": "Danny Ocean",
+            "url": "https://unsplash.com/photos/man-in-blue-dress-shirt-and-black-denim-vest-tSvpmjqOORQ"
+        },
+        "cvUrl": ""
     },
     "highlight": {
-        "yearsOfExperience": 5,
-        "awards": "Top 10 Best Performance Developer at ABC Company"
+        "yearsOfExperience": 5
     },
     "socialLinks": {
         "github": "https://github.com",
@@ -22,55 +25,51 @@
         "youtube": "https://www.youtube.com/",
         "email": "mailto:example@gmail.com"
     },
-    "companySkills": [
+    "skills": [
         {
             "type": "frontend",
             "category": "Frontend",
             "items": [
-                {
-                    "name": "Frontend Engineering (React, Next.js, TS)",
-                    "level": 95
-                }
+                "React",
+                "Next.js",
+                "TypeScript",
+                "Tailwind CSS"
             ]
         },
         {
             "type": "backend-api",
-            "category": "Backend",
+            "category": "Backend & APIs",
             "items": [
-                {
-                    "name": "Backend & APIs (Node.js, Go, Python)",
-                    "level": 92
-                }
+                "Node.js",
+                "NestJS",
+                "REST APIs",
+                "WebSocket"
             ]
         },
         {
             "type": "database",
             "category": "Database",
             "items": [
-                {
-                    "name": "Database Systems (PostgreSQL, Redis, Mongo)",
-                    "level": 88
-                }
+                "PostgreSQL",
+                "Redis",
+                "MongoDB"
             ]
         },
         {
             "type": "cloud",
             "category": "Cloud & DevOps",
             "items": [
-                {
-                    "name": "Cloud & DevOps (Docker, K8s, AWS, CI/CD)",
-                    "level": 85
-                }
+                "AWS",
+                "Docker",
+                "CI/CD"
             ]
         },
         {
             "type": "architecture",
             "category": "Architecture",
             "items": [
-                {
-                    "name": "System Architecture & Microservices",
-                    "level": 90
-                }
+                "System Design",
+                "Microservices"
             ]
         }
     ],
@@ -116,8 +115,9 @@
             ]
         }
     ],
-    "companyExperiences": [
+    "experiences": [
         {
+            "source": "company",
             "company": "Tech Solutions Inc.",
             "position": "Full Stack Developer",
             "startDate": "2022/02",
@@ -130,6 +130,20 @@
             ]
         },
         {
+            "source": "freelance",
+            "company": "Independent Clients",
+            "position": "Freelance Full Stack Developer",
+            "startDate": "2021/01",
+            "endDate": "Present",
+            "description": [
+                "Delivered custom web and mobile solutions for clients across multiple industries.",
+                "Gathered requirements, designed technical solutions and implemented end-to-end features.",
+                "Developed frontend interfaces, backend services and database integrations.",
+                "Provided ongoing maintenance, troubleshooting and performance improvements."
+            ]
+        },
+        {
+            "source": "company",
             "company": "Digital Innovation Studio",
             "position": "Front End Developer",
             "startDate": "2020/06",
@@ -142,102 +156,29 @@
             ]
         }
     ],
-    "freelanceSkills": [
+    "impactMetrics": [
         {
-            "type": "frontend",
-            "category": "Frontend",
-            "items": [
-                {
-                    "name": "Frontend Engineering (React, Next.js, TS)",
-                    "level": 95
-                }
-            ]
+            "value": "5",
+            "suffix": "+",
+            "label": "Years of Experience"
         },
         {
-            "type": "backend-api",
-            "category": "Backend",
-            "items": [
-                {
-                    "name": "Backend & APIs (Node.js, Go, Python)",
-                    "level": 92
-                }
-            ]
+            "value": "50",
+            "suffix": "+",
+            "label": "Systems Deployed"
         },
         {
-            "type": "database",
-            "category": "Database",
-            "items": [
-                {
-                    "name": "Database Systems (PostgreSQL, Redis, Mongo)",
-                    "level": 88
-                }
-            ]
-        },
-        {
-            "type": "cloud",
-            "category": "Cloud & DevOps",
-            "items": [
-                {
-                    "name": "Cloud & DevOps (Docker, K8s, AWS, CI/CD)",
-                    "level": 85
-                }
-            ]
-        },
-        {
-            "type": "architecture",
-            "category": "Architecture",
-            "items": [
-                {
-                    "name": "System Architecture & Microservices",
-                    "level": 90
-                }
-            ]
+            "value": "99",
+            "suffix": ".9%",
+            "label": "Production SLA Uptime"
         }
     ],
-    "freelanceExperiences": [
-        {
-            "company": "Independent Clients",
-            "position": "Freelance Full Stack Developer",
-            "startDate": "2021/01",
-            "endDate": "Present",
-            "description": [
-                "Delivered custom web and mobile solutions for clients across multiple industries.",
-                "Gathered requirements, designed technical solutions and implemented end-to-end features.",
-                "Developed frontend interfaces, backend services and database integrations.",
-                "Provided ongoing maintenance, troubleshooting and performance improvements."
-            ]
-        }
-    ],
-    "freelanceImpact": {
-        "metrics": [
-            {
-                "value": "6",
-                "suffix": "+",
-                "label": "Years of Experience"
-            },
-            {
-                "value": "50",
-                "suffix": "+",
-                "label": "Systems Deployed"
-            },
-            {
-                "value": "99",
-                "suffix": ".9%",
-                "label": "Production SLA Uptime"
-            }
-        ],
-        "quote": {
-            "content": "Programs must be written for people to read, and only incidentally for machines to execute.",
-            "author": "Harold Abelson",
-            "source": "Structure and Interpretation of Computer Programs"
-        }
-    },
     "projects": [
         {
             "name": "LearnHub Platform",
             "source": "freelance",
             "domain": "Education",
-            "thumbnail": "https://placehold.co/1200x800/png?text=LearnHub+Platform",
+            "thumbnail": "https://images.unsplash.com/photo-1501504905252-473c47e087f8?w=1200&h=800&fit=crop&auto=format&q=80",
             "description": "An online learning platform that provides courses, mock exams and study materials through a modern web experience.",
             "techStack": [
                 "Next.js",
@@ -254,7 +195,7 @@
             "name": "ShopSphere",
             "source": "freelance",
             "domain": "E-commerce",
-            "thumbnail": "https://placehold.co/1200x800/png?text=ShopSphere",
+            "thumbnail": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1200&h=800&fit=crop&auto=format&q=80",
             "description": "A modern e-commerce platform with product catalog management, shopping cart functionality and order tracking.",
             "techStack": [
                 "NextJS",
@@ -272,7 +213,7 @@
             "name": "ChargeFlow",
             "source": "company",
             "domain": "Electric Vehicles",
-            "thumbnail": "https://placehold.co/1200x800/png?text=ChargeFlow",
+            "thumbnail": "https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=1200&h=800&fit=crop&auto=format&q=80",
             "description": "A smart EV charging management platform that allows users to locate charging stations, schedule charging sessions and manage payments.",
             "techStack": [
                 "ReactJS",
@@ -285,25 +226,78 @@
             "demoUrl": "",
             "githubUrl": "",
             "featured": true
+        },
+        {
+            "name": "MediBook",
+            "source": "freelance",
+            "domain": "Healthcare",
+            "thumbnail": "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1200&h=800&fit=crop&auto=format&q=80",
+            "description": "A clinic booking platform where patients can find doctors, schedule appointments and receive visit reminders.",
+            "techStack": [
+                "Next.js",
+                "TypeScript",
+                "NestJS",
+                "PostgreSQL",
+                "Redis"
+            ],
+            "role": "Full Stack Developer",
+            "demoUrl": "",
+            "githubUrl": "",
+            "featured": true
+        },
+        {
+            "name": "InsightBoard",
+            "source": "company",
+            "domain": "Analytics",
+            "thumbnail": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&h=800&fit=crop&auto=format&q=80",
+            "description": "A real-time analytics dashboard that brings sales and operations data together in configurable charts and reports.",
+            "techStack": [
+                "ReactJS",
+                "TypeScript",
+                "Node.js",
+                "WebSocket",
+                "MongoDB"
+            ],
+            "role": "Full Stack Developer",
+            "demoUrl": "",
+            "githubUrl": "",
+            "featured": true
         }
     ],
     "reviews": [
         {
             "name": "Alex Morgan",
             "role": "Product Manager",
-            "quote": "Truong translated complex requirements into a stable product and kept delivery clear from planning through launch.",
+            "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=160&h=160&fit=crop&crop=faces&auto=format&q=80",
+            "quote": "Ethan translated complex requirements into a stable product and kept delivery clear from planning through launch.",
             "rating": 5
         },
         {
             "name": "Sarah Chen",
             "role": "Engineering Lead",
+            "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=160&h=160&fit=crop&crop=faces&auto=format&q=80",
             "quote": "A thoughtful engineer with strong ownership, clean implementation habits, and excellent collaboration across the team.",
             "rating": 5
         },
         {
             "name": "Daniel Lee",
             "role": "Startup Founder",
+            "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=160&h=160&fit=crop&crop=faces&auto=format&q=80",
             "quote": "The application was delivered with a polished user experience and a backend foundation we could confidently scale.",
+            "rating": 5
+        },
+        {
+            "name": "Emily Carter",
+            "role": "Operations Manager",
+            "avatar": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=160&h=160&fit=crop&crop=faces&auto=format&q=80",
+            "quote": "Communication was excellent from day one. Every milestone was clear, and the new system fits the way our team works.",
+            "rating": 5
+        },
+        {
+            "name": "Michael Reed",
+            "role": "Business Owner",
+            "avatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=160&h=160&fit=crop&crop=faces&auto=format&q=80",
+            "quote": "Ethan understood what our business needed, suggested practical improvements and kept supporting us after launch.",
             "rating": 5
         }
     ]

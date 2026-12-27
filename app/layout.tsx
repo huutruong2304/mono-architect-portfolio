@@ -8,6 +8,7 @@ import {
 } from 'next/font/google';
 import ScrollToTopButton from '@/components/shared/scroll-to-top-button';
 import ToastProvider from '@/components/shared/toast-provider';
+import portfolio from '@/data/portfolio-default.json';
 import './globals.css';
 
 const bebasNeue = Bebas_Neue({
@@ -41,9 +42,38 @@ const playfairDisplay = Playfair_Display({
   subsets: ['latin', 'vietnamese'],
 });
 
+// Makes reloads start at the top of the page instead of the previous position.
+// - `manual` stops the browser from restoring the scroll position. It must already be
+//   set when the page is left; setting it while the page reloads is too late.
+// - `auto` is needed from the first click on, so that Back after following an in-page
+//   link (#projects, ...) still returns to the previous position.
+// - The hash is dropped on reload only, so shared links such as /#projects still work.
+const RESET_SCROLL_ON_RELOAD = `
+(function () {
+  function setRestoration(mode) {
+    history.scrollRestoration = mode;
+  }
+  setRestoration('manual');
+  addEventListener('click', function () { setRestoration('auto'); }, true);
+  addEventListener('pagehide', function () { setRestoration('manual'); });
+
+  var navigation = performance.getEntriesByType('navigation')[0];
+  if (navigation && navigation.type === 'reload' && location.hash) {
+    history.replaceState(history.state, '', location.pathname + location.search);
+  }
+})();
+`;
+
+const { firstName, lastName, title: jobTitle, introduction } = portfolio.profile;
+const siteTitle = `${firstName} ${lastName} — ${jobTitle}`;
+
 export const metadata: Metadata = {
-  title: 'Mono Architect Portfolio',
-  description: 'Mono Architect Portfolio',
+  // Needed for absolute share-image URLs. Vercel deployments work without it.
+  ...(process.env.SITE_URL && { metadataBase: new URL(process.env.SITE_URL) }),
+  title: siteTitle,
+  description: introduction,
+  openGraph: { type: 'website', title: siteTitle, description: introduction },
+  twitter: { card: 'summary_large_image' },
 };
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
@@ -52,6 +82,9 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       lang="en"
       className={`${bebasNeue.variable} ${firaCode.variable} ${inter.variable} ${plusJakartaSans.variable} ${playfairDisplay.variable} h-full antialiased scroll-smooth`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: RESET_SCROLL_ON_RELOAD }} />
+      </head>
       <body className="min-h-full flex flex-col">
         {children}
         <ScrollToTopButton />
